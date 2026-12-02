@@ -1,5 +1,8 @@
 # SupportFlow AI (v2) — Full-Stack AI Triage, pgvector PDF RAG, Agents & n8n Automation
 
+- **Live Frontend Demo (Vercel):** [https://frontend-six-iota-52.vercel.app](https://frontend-six-iota-52.vercel.app)
+- **Live FastAPI Swagger Docs (Render):** [https://supportflow-ai-api-xrha.onrender.com/docs](https://supportflow-ai-api-xrha.onrender.com/docs)
+
 A full-stack **FastAPI + Next.js (TypeScript/Tailwind) + Supabase PostgreSQL (`pgvector`) + n8n** AI engineering platform demonstrating production AI & Automation patterns end-to-end:
 
 1. **Structured LLM Triage (`triage.py`)** — Forces Gemini (`gemini-3.5-flash-lite`) to return strict Pydantic-validated JSON (`category`, `urgency`, `summary`, `requires_escalation`) for automated escalation.
