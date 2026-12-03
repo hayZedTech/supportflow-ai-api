@@ -1,6 +1,6 @@
 # SupportFlow AI (v2) — Full-Stack AI Triage, pgvector PDF RAG, Agents & n8n Automation
 
-- **Live Frontend Demo (Vercel):** [https://frontend-six-iota-52.vercel.app](https://frontend-six-iota-52.vercel.app)
+- **Live Frontend Demo (Vercel):** [https://supportflow-ai-app.vercel.app](https://supportflow-ai-app.vercel.app)
 - **Live FastAPI Swagger Docs (Render):** [https://supportflow-ai-api-xrha.onrender.com/docs](https://supportflow-ai-api-xrha.onrender.com/docs)
 
 A full-stack **FastAPI + Next.js (TypeScript/Tailwind) + Supabase PostgreSQL (`pgvector`) + n8n** AI engineering platform demonstrating production AI & Automation patterns end-to-end:
