@@ -1,14 +1,12 @@
-from typing import Literal  # Restricts string fields to fixed allowed values.
-from dotenv import load_dotenv  # Loads environment variables from a .env file.
-from google import genai  # Official Google Gen AI client SDK.
-from google.genai import types  # Configuration classes for Gemini requests.
-from pydantic import BaseModel, Field  # Data validation models and field metadata.
+from typing import Literal, Optional
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+from pydantic import BaseModel, Field
 
-# Load GEMINI_API_KEY and other variables from .env into the environment
 load_dotenv()
 
 
-# Structured schema that Gemini must follow for every ticket
 class TicketAnalysis(BaseModel):
     category: Literal["billing", "bug", "feature_request", "account"] = Field(
         description="Primary support topic"
@@ -22,9 +20,8 @@ class TicketAnalysis(BaseModel):
     )
 
 
-# Analyze a support ticket and return a validated TicketAnalysis object
 def analyze_customer_message(ticket_text: str) -> TicketAnalysis:
-    client = genai.Client()  # Reads GEMINI_API_KEY from the environment automatically.
+    client = genai.Client()
     response = client.models.generate_content(
         model="gemini-3.5-flash-lite",
         contents=f"Triage this support ticket:\n{ticket_text}",
@@ -34,10 +31,30 @@ def analyze_customer_message(ticket_text: str) -> TicketAnalysis:
             temperature=0.1,
         ),
     )
-    return TicketAnalysis.model_validate_json(response.text)  # Parse and validate JSON output.
+    return TicketAnalysis.model_validate_json(response.text)
 
 
-# Run a quick local test only when triage.py is executed directly
+def draft_support_reply(
+    ticket_text: str,
+    category: str,
+    urgency: str,
+    customer_email: Optional[str] = None,
+) -> str:
+    client = genai.Client()
+    recipient_hint = f"Customer email: {customer_email}\n" if customer_email else ""
+    prompt = (
+        "Write a concise, empathetic, professional customer support reply email (3 to 5 sentences max, plain text, no placeholders like [Your Name] other than 'SupportFlow Support Team'). "
+        "Acknowledge the issue directly, mention next steps appropriate for the urgency level, and do not promise refunds or fixes you cannot verify.\n\n"
+        f"{recipient_hint}Category: {category}\nUrgency: {urgency}\nCustomer Message: {ticket_text}"
+    )
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=0.2),
+    )
+    return (response.text or "").strip()
+
+
 if __name__ == "__main__":
     sample_ticket = "Checkout fails with 500 error for all customers since 5:00 PM."
     result = analyze_customer_message(sample_ticket)
