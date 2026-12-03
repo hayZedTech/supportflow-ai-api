@@ -103,7 +103,7 @@ function getUrgencyPillClass(urgency: string): string {
 function getTicketStatusClass(status: string): string {
   if (status === "resolved") return "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30";
   if (status === "in_progress") return "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30";
-  return "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30";
+  return "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-200 dark:border-blue-500/30";
 }
 
 export default function SupportFlowDashboard() {
@@ -575,7 +575,7 @@ export default function SupportFlowDashboard() {
   }, [indexedDocs, docPage, docPageSize]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-10">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white pb-10">
       {/* Executive Dark Top Header + Clean Light Sub-Navigation */}
       <header className="sticky top-0 z-30 shadow-xs">
         <div className="bg-slate-900 text-white border-b border-slate-800">
@@ -593,7 +593,7 @@ export default function SupportFlowDashboard() {
                     Hybrid RAG + Triage
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-400 truncate">
+                <p className="text-[11px] text-slate-200 font-medium truncate">
                   AI Ticket Triage, PostgreSQL pgvector PDF Q&amp;A, Tool Agent &amp; SSE Stream
                 </p>
               </div>
@@ -658,7 +658,7 @@ export default function SupportFlowDashboard() {
         </div>
 
         {/* Clean White Underline Tab Bar */}
-        <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+        <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700/80">
           <div className="max-w-6xl mx-auto px-3 sm:px-6">
             <nav className="flex items-center gap-1 sm:gap-2 overflow-x-auto whitespace-nowrap">
               {[
@@ -674,8 +674,8 @@ export default function SupportFlowDashboard() {
                   onClick={() => setActiveTab(tab.id as TabId)}
                   className={`px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 transition cursor-pointer shrink-0 ${
                     activeTab === tab.id
-                      ? "border-blue-600 dark:border-blue-500 text-blue-700 dark:text-blue-400"
-                      : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700"
+                      ? "border-blue-600 dark:border-blue-500 text-blue-700 dark:text-blue-200"
+                      : "border-transparent text-slate-700 dark:text-white/90 hover:text-slate-950 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-500"
                   }`}
                 >
                   {tab.label}
@@ -707,28 +707,28 @@ export default function SupportFlowDashboard() {
 
         {/* Live Analytics KPI Strip */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-2 border-t-blue-600 p-3.5 sm:p-4 shadow-2xs">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Open Tickets</p>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 border-t-2 border-t-blue-600 p-3.5 sm:p-4 shadow-2xs">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-600 dark:text-white/90">Open Tickets</p>
             <p className="text-xl sm:text-2xl font-black text-slate-900 mt-1">{analytics?.open_tickets ?? 0}</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{analytics?.resolved_tickets ?? 0} resolved total</p>
+            <p className="text-[11px] font-medium text-slate-600 dark:text-slate-200 mt-0.5">{analytics?.resolved_tickets ?? 0} resolved total</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-2 border-t-rose-500 p-3.5 sm:p-4 shadow-2xs">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">High Urgency Open</p>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 border-t-2 border-t-rose-500 p-3.5 sm:p-4 shadow-2xs">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-600 dark:text-white/90">High Urgency Open</p>
             <p className="text-xl sm:text-2xl font-black text-slate-900 mt-1">{analytics?.high_urgency_open ?? 0}</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{analytics?.total_tickets ?? 0} total logged</p>
+            <p className="text-[11px] font-medium text-slate-600 dark:text-slate-200 mt-0.5">{analytics?.total_tickets ?? 0} total logged</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-2 border-t-slate-800 dark:border-t-slate-400 p-3.5 sm:p-4 shadow-2xs">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Indexed PDF Docs</p>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 border-t-2 border-t-slate-800 dark:border-t-slate-400 p-3.5 sm:p-4 shadow-2xs">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-600 dark:text-white/90">Indexed PDF Docs</p>
             <p className="text-xl sm:text-2xl font-black text-slate-900 mt-1">{analytics?.indexed_documents ?? 0}</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">PostgreSQL pgvector</p>
+            <p className="text-[11px] font-medium text-slate-600 dark:text-slate-200 mt-0.5">PostgreSQL pgvector</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-2 border-t-emerald-500 p-3.5 sm:p-4 shadow-2xs">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Vector Chunks</p>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 border-t-2 border-t-emerald-500 p-3.5 sm:p-4 shadow-2xs">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-600 dark:text-white/90">Vector Chunks</p>
             <p className="text-xl sm:text-2xl font-black text-slate-900 mt-1">{analytics?.total_chunks ?? 0}</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Hybrid Search ready</p>
+            <p className="text-[11px] font-medium text-slate-600 dark:text-slate-200 mt-0.5">Hybrid Search ready</p>
           </div>
         </section>
 
@@ -737,11 +737,11 @@ export default function SupportFlowDashboard() {
           <section className="grid lg:grid-cols-12 gap-5">
             <form
               onSubmit={handleTriageSubmit}
-              className="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs space-y-4"
+              className="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 sm:p-5 shadow-2xs space-y-4"
             >
               <div>
                 <h2 className="font-bold text-base text-slate-900">Analyze &amp; Route Support Ticket</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-200 mt-0.5">
                   Enforces strict Pydantic JSON classification and optionally logs the ticket straight into PostgreSQL.
                 </p>
               </div>
@@ -771,7 +771,7 @@ export default function SupportFlowDashboard() {
                       setCustomerEmail(sample.email);
                       setTicketMessage(sample.msg);
                     }}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 text-blue-700 dark:text-blue-200 border border-blue-200 dark:border-blue-500/30 cursor-pointer"
                   >
                     {sample.label}
                   </button>
@@ -785,7 +785,7 @@ export default function SupportFlowDashboard() {
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
                   placeholder="customer@company.com"
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-xl px-3 py-2 text-sm focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-300 rounded-xl px-3 py-2 text-sm focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
 
@@ -796,7 +796,7 @@ export default function SupportFlowDashboard() {
                   value={ticketMessage}
                   onChange={(e) => setTicketMessage(e.target.value)}
                   placeholder="Describe the customer issue..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-xl px-3.5 py-2.5 text-sm leading-relaxed focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-300 rounded-xl px-3.5 py-2.5 text-sm leading-relaxed focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
                   required
                 />
               </div>
@@ -806,7 +806,7 @@ export default function SupportFlowDashboard() {
                   type="checkbox"
                   checked={saveToQueue}
                   onChange={(e) => setSaveToQueue(e.target.checked)}
-                  className="rounded border-slate-300 text-blue-600 dark:text-blue-400 focus:ring-blue-600"
+                  className="rounded border-slate-300 text-blue-600 dark:text-blue-200 focus:ring-blue-600"
                 />
                 <span>Save triaged ticket to PostgreSQL Tickets Queue</span>
               </label>
@@ -821,16 +821,16 @@ export default function SupportFlowDashboard() {
             </form>
 
             <div className="lg:col-span-6 space-y-4">
-              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs space-y-4">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 sm:p-5 shadow-2xs space-y-4">
                 <h2 className="font-bold text-base text-slate-900">Structured Triage Output</h2>
                 {!triageResult ? (
-                  <p className="text-xs sm:text-sm text-slate-400 py-8 text-center">
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-200 font-medium py-8 text-center">
                     Submit a ticket on the left to inspect its structured category, urgency, escalation status, and AI reply draft.
                   </p>
                 ) : (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-200 border border-blue-200 dark:border-blue-500/30">
                         {triageResult.analysis.category}
                       </span>
                       <span
@@ -844,7 +844,7 @@ export default function SupportFlowDashboard() {
                         className={`px-2.5 py-1 rounded-full text-xs font-bold border ${
                           triageResult.auto_escalated
                             ? "bg-rose-600 text-white border-rose-600"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700"
+                            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-100 border-slate-200 dark:border-slate-700"
                         }`}
                       >
                         {triageResult.auto_escalated ? "Auto-Escalated" : "Standard Queue"}
@@ -856,8 +856,8 @@ export default function SupportFlowDashboard() {
                       )}
                     </div>
 
-                    <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-sm text-slate-800 dark:text-slate-200">
-                      <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">One-Sentence Summary</p>
+                    <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-sm text-slate-800 dark:text-white">
+                      <p className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-200 mb-1">One-Sentence Summary</p>
                       <p>{triageResult.analysis.summary}</p>
                     </div>
 
@@ -878,7 +878,7 @@ export default function SupportFlowDashboard() {
                             <button
                               type="button"
                               onClick={() => copyText(draftReply, "Reply copied to clipboard.")}
-                              className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-blue-200 dark:border-blue-500/30 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-slate-700 cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-blue-200 dark:border-blue-500/30 text-blue-700 dark:text-blue-200 hover:bg-blue-100 dark:hover:bg-slate-700 cursor-pointer"
                             >
                               Copy
                             </button>
@@ -894,7 +894,7 @@ export default function SupportFlowDashboard() {
                             )}
                           </div>
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
+                        <p className="text-xs sm:text-sm text-slate-800 dark:text-white whitespace-pre-wrap leading-relaxed">
                           {draftReply}
                         </p>
                       </div>
@@ -909,11 +909,11 @@ export default function SupportFlowDashboard() {
         {/* TAB 2: TICKETS QUEUE (Inventory_Jimm ResponsiveMobileCard + Desktop Table + Pagination) */}
         {activeTab === "queue" && (
           <section className="space-y-4">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-2xs space-y-3">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-3.5 sm:p-4 shadow-2xs space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div className="relative flex-1">
                   <svg
-                    className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                    className="w-4 h-4 text-slate-500 dark:text-slate-200 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth={2}
@@ -932,13 +932,13 @@ export default function SupportFlowDashboard() {
                       setTicketPage(1);
                     }}
                     placeholder="Search by ticket #, email, category, or summary..."
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-xl pl-9 pr-8 py-2 text-xs sm:text-sm focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-300 rounded-xl pl-9 pr-8 py-2 text-xs sm:text-sm focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                   {ticketSearch && (
                     <button
                       type="button"
                       onClick={() => setTicketSearch("")}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-200 hover:text-slate-800 dark:hover:text-white font-bold text-sm cursor-pointer"
                     >
                       &times;
                     </button>
@@ -949,7 +949,7 @@ export default function SupportFlowDashboard() {
                   <button
                     type="button"
                     onClick={loadTickets}
-                    className="px-3 py-2 text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl cursor-pointer"
+                    className="px-3 py-2 text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-white rounded-xl cursor-pointer"
                   >
                     Refresh
                   </button>
@@ -977,7 +977,7 @@ export default function SupportFlowDashboard() {
                       className={`px-3 py-1 rounded-full text-xs font-semibold capitalize border transition cursor-pointer shrink-0 ${
                         ticketStatusFilter === st
                           ? "bg-blue-600 text-white border-blue-600"
-                          : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
+                          : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-100 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
                       }`}
                     >
                       {st.replace("_", " ")}
@@ -997,7 +997,7 @@ export default function SupportFlowDashboard() {
                       className={`px-2.5 py-1 rounded-full text-[11px] font-semibold capitalize border transition cursor-pointer shrink-0 ${
                         ticketUrgencyFilter === urg
                           ? "bg-slate-900 dark:bg-blue-600 text-white border-slate-900 dark:border-blue-600"
-                          : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60 dark:hover:bg-slate-700"
+                          : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-100 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60 dark:hover:bg-slate-700"
                       }`}
                     >
                       {urg === "all" ? "All Urgencies" : urg}
@@ -1008,7 +1008,7 @@ export default function SupportFlowDashboard() {
             </div>
 
             {loadingTickets ? (
-              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-10 text-center text-sm text-slate-500 dark:text-slate-200">
                 Loading tickets...
               </div>
             ) : (
@@ -1016,7 +1016,7 @@ export default function SupportFlowDashboard() {
                 {/* MOBILE VIEW: 3-Tier ResponsiveMobileCard */}
                 <div className="block md:hidden space-y-3">
                   {paginatedTickets.length === 0 ? (
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 py-12 text-center text-slate-400 text-sm">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 py-12 text-center text-slate-500 dark:text-slate-200 font-medium text-sm">
                       No tickets match your current filter.
                     </div>
                   ) : (
@@ -1049,7 +1049,7 @@ export default function SupportFlowDashboard() {
                             key="status"
                             value={t.status}
                             onChange={(e) => handleTicketStatusChange(t.id, e.target.value as QueuedTicket["status"])}
-                            className="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg px-2 py-1 text-xs font-semibold text-slate-800 dark:text-slate-200"
+                            className="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-300 rounded-lg px-2 py-1 text-xs font-semibold text-slate-800 dark:text-white"
                           >
                             <option value="open">open</option>
                             <option value="in_progress">in progress</option>
@@ -1060,7 +1060,7 @@ export default function SupportFlowDashboard() {
                     ))
                   )}
                   {filteredTickets.length > 0 && (
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden">
                       <Pagination
                         currentPage={ticketPage}
                         totalItems={filteredTickets.length}
@@ -1074,11 +1074,11 @@ export default function SupportFlowDashboard() {
                 </div>
 
                 {/* DESKTOP VIEW: Full Data Table + Pagination */}
-                <div className="hidden md:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
+                <div className="hidden md:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xs overflow-hidden">
                   <div className="overflow-x-auto w-full">
                     <table className="w-full text-left text-xs [&_th]:px-3.5 [&_th]:py-3 [&_td]:px-3.5 [&_td]:py-3">
                       <thead>
-                        <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-slate-700 text-[11px] font-bold uppercase tracking-wider">
+                        <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700/80 text-slate-700 text-[11px] font-bold uppercase tracking-wider">
                           <th>Ticket # / Time</th>
                           <th>Customer &amp; Category</th>
                           <th>Summary</th>
@@ -1090,7 +1090,7 @@ export default function SupportFlowDashboard() {
                       <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                         {paginatedTickets.length === 0 ? (
                           <tr>
-                            <td colSpan={6} className="py-12 text-center text-slate-400 text-sm">
+                            <td colSpan={6} className="py-12 text-center text-slate-500 dark:text-slate-200 font-medium text-sm">
                               No tickets match your current search or filter.
                             </td>
                           </tr>
@@ -1108,15 +1108,15 @@ export default function SupportFlowDashboard() {
                                 >
                                   TKT-{t.id}
                                 </button>
-                                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{formatDateTime(t.created_at)}</div>
+                                <div className="text-[11px] font-medium text-slate-600 dark:text-slate-200 mt-0.5">{formatDateTime(t.created_at)}</div>
                               </td>
                               <td>
                                 <div className="font-bold text-slate-900">{t.customer_email || "Anonymous"}</div>
-                                <div className="text-[11px] uppercase font-semibold text-blue-600 dark:text-blue-400 mt-0.5">
+                                <div className="text-[11px] uppercase font-semibold text-blue-600 dark:text-blue-200 mt-0.5">
                                   {t.category}
                                 </div>
                               </td>
-                              <td className="max-w-sm text-slate-800 dark:text-slate-200">{t.summary}</td>
+                              <td className="max-w-sm text-slate-800 dark:text-white">{t.summary}</td>
                               <td className="whitespace-nowrap">
                                 <span
                                   className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border capitalize ${getUrgencyPillClass(
@@ -1148,7 +1148,7 @@ export default function SupportFlowDashboard() {
                                     setSelectedTicket(t);
                                     setModalDraftReply(null);
                                   }}
-                                  className="px-2.5 py-1 text-xs font-semibold bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30 rounded-lg cursor-pointer"
+                                  className="px-2.5 py-1 text-xs font-semibold bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 text-blue-700 dark:text-blue-200 border border-blue-200 dark:border-blue-500/30 rounded-lg cursor-pointer"
                                 >
                                   View / Reply
                                 </button>
@@ -1187,10 +1187,10 @@ export default function SupportFlowDashboard() {
               {/* Upload PDF Card */}
               <form
                 onSubmit={handlePdfUpload}
-                className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs space-y-4 flex flex-col justify-between"
+                className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 sm:p-5 shadow-2xs space-y-4 flex flex-col justify-between"
               >
                 <div className="space-y-3">
-                  <span className="inline-block text-[11px] font-bold uppercase bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30 px-2.5 py-0.5 rounded-full">
+                  <span className="inline-block text-[11px] font-bold uppercase bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-200 border border-blue-200 dark:border-blue-500/30 px-2.5 py-0.5 rounded-full">
                     PostgreSQL pgvector + tsvector
                   </span>
                   <h2 className="font-bold text-base text-slate-900">Upload PDF to Knowledge Base</h2>
@@ -1215,13 +1215,13 @@ export default function SupportFlowDashboard() {
               </form>
 
               {/* Ask Questions Card */}
-              <div className="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs space-y-4">
+              <div className="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 p-4 sm:p-5 shadow-2xs space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-bold text-base text-slate-900">Ask Uploaded PDFs (Hybrid Search)</h2>
                   <select
                     value={ragScopeFilename}
                     onChange={(e) => setRagScopeFilename(e.target.value)}
-                    className="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-[240px]"
+                    className="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-white max-w-[240px]"
                   >
                     <option value="">Search: All Indexed PDFs ({indexedDocs.length})</option>
                     {indexedDocs.map((d) => (
@@ -1237,7 +1237,7 @@ export default function SupportFlowDashboard() {
                     value={ragQuestion}
                     onChange={(e) => setRagQuestion(e.target.value)}
                     placeholder="Ask anything grounded in your uploaded PDFs..."
-                    className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-xl px-3.5 py-2.5 text-sm focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
                     required
                   />
                   <button
@@ -1253,7 +1253,7 @@ export default function SupportFlowDashboard() {
                   <div className="space-y-3 pt-1">
                     <div className="bg-blue-50/70 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 rounded-xl p-4 space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold uppercase text-blue-800 dark:text-blue-300">Grounded Answer</span>
+                        <span className="text-[11px] font-bold uppercase text-blue-800 dark:text-blue-200">Grounded Answer</span>
                         <button
                           type="button"
                           onClick={() => copyText(ragResult.answer, "Answer copied.")}
@@ -1276,7 +1276,7 @@ export default function SupportFlowDashboard() {
                             className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs space-y-1"
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="font-bold text-slate-800 dark:text-slate-200 truncate">
+                              <span className="font-bold text-slate-800 dark:text-white truncate">
                                 {src.filename} (Chunk #{src.chunk_index})
                               </span>
                               <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 font-mono text-[10px] font-bold shrink-0">
@@ -1309,7 +1309,7 @@ export default function SupportFlowDashboard() {
               {/* Mobile Cards */}
               <div className="block md:hidden space-y-3">
                 {paginatedDocs.length === 0 ? (
-                  <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-400">
+                  <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 py-8 text-center text-xs font-medium text-slate-500 dark:text-slate-200">
                     No PDF documents uploaded yet.
                   </div>
                 ) : (
@@ -1336,7 +1336,7 @@ export default function SupportFlowDashboard() {
                   ))
                 )}
                 {indexedDocs.length > 0 && (
-                  <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                  <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden">
                     <Pagination
                       currentPage={docPage}
                       totalItems={indexedDocs.length}
@@ -1350,10 +1350,10 @@ export default function SupportFlowDashboard() {
               </div>
 
               {/* Desktop Table */}
-              <div className="hidden md:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
+              <div className="hidden md:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xs overflow-hidden">
                 <table className="w-full text-left text-xs [&_th]:px-4 [&_th]:py-3 [&_td]:px-4 [&_td]:py-3">
                   <thead>
-                    <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-slate-700 text-[11px] font-bold uppercase tracking-wider">
+                    <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700/80 text-slate-700 text-[11px] font-bold uppercase tracking-wider">
                       <th>PDF Filename</th>
                       <th>Chunks</th>
                       <th>Content Preview</th>
@@ -1364,7 +1364,7 @@ export default function SupportFlowDashboard() {
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {paginatedDocs.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="py-10 text-center text-slate-400">
+                        <td colSpan={5} className="py-10 text-center font-medium text-slate-500 dark:text-slate-200">
                           No PDF documents uploaded yet.
                         </td>
                       </tr>
@@ -1373,12 +1373,12 @@ export default function SupportFlowDashboard() {
                         <tr key={doc.filename} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
                           <td className="font-bold text-slate-900">{doc.filename}</td>
                           <td>
-                            <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30">
+                            <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-200 border border-blue-200 dark:border-blue-500/30">
                               {doc.chunk_count} chunks
                             </span>
                           </td>
                           <td className="text-slate-600 max-w-md truncate">{doc.preview}...</td>
-                          <td className="text-slate-500 dark:text-slate-400 whitespace-nowrap">{formatDateTime(doc.updated_at)}</td>
+                          <td className="text-slate-500 dark:text-slate-200 whitespace-nowrap">{formatDateTime(doc.updated_at)}</td>
                           <td className="text-right whitespace-nowrap space-x-1.5">
                             <button
                               type="button"
@@ -1386,7 +1386,7 @@ export default function SupportFlowDashboard() {
                                 setRagScopeFilename(doc.filename);
                                 notify(`Scoped Hybrid Search to "${doc.filename}".`);
                               }}
-                              className="px-2.5 py-1 text-xs font-semibold bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30 rounded-lg cursor-pointer"
+                              className="px-2.5 py-1 text-xs font-semibold bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 text-blue-700 dark:text-blue-200 border border-blue-200 dark:border-blue-500/30 rounded-lg cursor-pointer"
                             >
                               Ask This Doc
                             </button>
@@ -1418,11 +1418,11 @@ export default function SupportFlowDashboard() {
 
         {/* TAB 4: TOOL-CALLING SUPPORT AGENT */}
         {activeTab === "agent" && (
-          <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col">
-            <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 flex flex-wrap items-center justify-between gap-2">
+          <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs overflow-hidden flex flex-col">
+            <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/80 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-bold text-sm text-slate-900">Tool-Calling Order Support Agent</h2>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-slate-500 dark:text-slate-200">
                   Automatically invokes Python tool <code>check_order_status(order_id)</code> when customers ask about an order.
                 </p>
               </div>
@@ -1432,7 +1432,7 @@ export default function SupportFlowDashboard() {
                     key={preset}
                     type="button"
                     onClick={() => handleAgentSend(preset)}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 dark:bg-blue-500/15 hover:bg-blue-100 dark:hover:bg-blue-500/25 text-blue-700 dark:text-blue-200 border border-blue-200 dark:border-blue-500/30 cursor-pointer"
                   >
                     {preset}
                   </button>
@@ -1441,7 +1441,7 @@ export default function SupportFlowDashboard() {
                   <button
                     type="button"
                     onClick={() => setAgentMessages([])}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-100 border border-slate-200 dark:border-slate-700 cursor-pointer"
                   >
                     Clear
                   </button>
@@ -1451,7 +1451,7 @@ export default function SupportFlowDashboard() {
 
             <div ref={agentScrollRef} className="p-4 h-[400px] overflow-y-auto space-y-3 bg-slate-50/70 dark:bg-slate-950/60">
               {agentMessages.length === 0 ? (
-                <p className="text-center text-xs sm:text-sm text-slate-400 mt-20">
+                <p className="text-center text-xs sm:text-sm text-slate-500 dark:text-slate-200 font-medium mt-20">
                   Ask the agent about order <code>QDF-8821</code> or <code>QDF-9004</code> to watch automatic function calling in action.
                 </p>
               ) : (
@@ -1461,13 +1461,13 @@ export default function SupportFlowDashboard() {
                       className={`max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm whitespace-pre-wrap shadow-2xs ${
                         m.role === "user"
                           ? "bg-blue-600 text-white rounded-br-xs"
-                          : "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-bl-xs"
+                          : "bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-bl-xs"
                       }`}
                     >
                       <div>{m.content}</div>
                       <div
-                        className={`text-[10px] mt-1 text-right ${
-                          m.role === "user" ? "text-blue-100" : "text-slate-400"
+                        className={`text-[10px] mt-1 text-right font-medium ${
+                          m.role === "user" ? "text-blue-100" : "text-slate-500 dark:text-slate-200"
                         }`}
                       >
                         {formatTime(m.created_at)}
@@ -1476,7 +1476,7 @@ export default function SupportFlowDashboard() {
                   </div>
                 ))
               )}
-              {agentLoading && <p className="text-xs text-blue-600 dark:text-blue-400 font-semibold animate-pulse">Agent running tools...</p>}
+              {agentLoading && <p className="text-xs text-blue-600 dark:text-blue-200 font-semibold animate-pulse">Agent running tools...</p>}
             </div>
 
             <form
@@ -1484,14 +1484,14 @@ export default function SupportFlowDashboard() {
                 e.preventDefault();
                 handleAgentSend();
               }}
-              className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex gap-2"
+              className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700/80 flex gap-2"
             >
               <input
                 ref={agentInputRef}
                 value={agentInput}
                 onChange={(e) => setAgentInput(e.target.value)}
                 placeholder="Ask about an order ID (e.g. Where is order QDF-8821?)..."
-                className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
               <button
                 type="submit"
@@ -1506,11 +1506,11 @@ export default function SupportFlowDashboard() {
 
         {/* TAB 5: LIVE SSE STREAMING CHAT */}
         {activeTab === "stream" && (
-          <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col">
-            <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 flex flex-wrap items-center justify-between gap-2">
+          <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xs overflow-hidden flex flex-col">
+            <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/80 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-bold text-sm text-slate-900">Live Word-by-Word SSE Streaming</h2>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-slate-500 dark:text-slate-200">
                   Streams live Gemini tokens over <code>POST /api/v1/chat/stream</code> (<code>text/event-stream</code>).
                 </p>
               </div>
@@ -1523,7 +1523,7 @@ export default function SupportFlowDashboard() {
                     key={preset}
                     type="button"
                     onClick={() => handleStreamSend(preset)}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-white border border-slate-200 cursor-pointer"
                   >
                     {preset.slice(0, 38)}...
                   </button>
@@ -1532,7 +1532,7 @@ export default function SupportFlowDashboard() {
                   <button
                     type="button"
                     onClick={() => setStreamMessages([])}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-100 border border-slate-200 dark:border-slate-700 cursor-pointer"
                   >
                     Clear
                   </button>
@@ -1542,7 +1542,7 @@ export default function SupportFlowDashboard() {
 
             <div ref={streamScrollRef} className="p-4 h-[400px] overflow-y-auto space-y-3 bg-slate-50/70 dark:bg-slate-950/60">
               {streamMessages.length === 0 ? (
-                <p className="text-center text-xs sm:text-sm text-slate-400 mt-20">
+                <p className="text-center text-xs sm:text-sm text-slate-500 dark:text-slate-200 font-medium mt-20">
                   Send any prompt below to watch tokens stream live over Server-Sent Events.
                 </p>
               ) : (
@@ -1552,7 +1552,7 @@ export default function SupportFlowDashboard() {
                       className={`max-w-[88%] sm:max-w-[78%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm whitespace-pre-wrap shadow-2xs ${
                         m.role === "user"
                           ? "bg-slate-900 text-white rounded-br-xs"
-                          : "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-bl-xs"
+                          : "bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-bl-xs"
                       }`}
                     >
                       <div className="leading-relaxed">
@@ -1563,12 +1563,12 @@ export default function SupportFlowDashboard() {
                           <button
                             type="button"
                             onClick={() => copyText(m.content, "Stream reply copied.")}
-                            className="text-blue-600 dark:text-blue-400 hover:underline font-semibold cursor-pointer"
+                            className="text-blue-600 dark:text-blue-200 hover:underline font-semibold cursor-pointer"
                           >
                             Copy
                           </button>
                         )}
-                        <span className={m.role === "user" ? "text-slate-300" : "text-slate-400"}>
+                        <span className={m.role === "user" ? "text-slate-200 font-medium" : "text-slate-500 dark:text-slate-200 font-medium"}>
                           {formatTime(m.created_at)}
                         </span>
                       </div>
@@ -1583,14 +1583,14 @@ export default function SupportFlowDashboard() {
                 e.preventDefault();
                 handleStreamSend();
               }}
-              className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex gap-2"
+              className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700/80 flex gap-2"
             >
               <input
                 ref={streamInputRef}
                 value={streamInput}
                 onChange={(e) => setStreamInput(e.target.value)}
                 placeholder="Ask anything to stream word by word..."
-                className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
               <button
                 type="submit"
@@ -1607,11 +1607,11 @@ export default function SupportFlowDashboard() {
       {/* TICKET DETAIL & AI DRAFT REPLY MODAL */}
       {selectedTicket && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl w-full max-w-lg p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-xl w-full max-w-lg p-5 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="font-extrabold text-base text-slate-900">Ticket #{selectedTicket.id}</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{formatDateTime(selectedTicket.created_at)}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-200 mt-0.5">{formatDateTime(selectedTicket.created_at)}</p>
               </div>
               <span
                 className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border capitalize ${getUrgencyPillClass(
@@ -1622,22 +1622,22 @@ export default function SupportFlowDashboard() {
               </span>
             </div>
 
-            <div className="py-3 border-y border-dashed border-slate-200 dark:border-slate-800 space-y-2 text-xs sm:text-sm">
+            <div className="py-3 border-y border-dashed border-slate-200 dark:border-slate-700/80 space-y-2 text-xs sm:text-sm">
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500 dark:text-slate-400">Customer</span>
+                <span className="text-slate-500 dark:text-slate-200">Customer</span>
                 <span className="font-bold text-slate-900 text-right">{selectedTicket.customer_email || "Anonymous"}</span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500 dark:text-slate-400">Category</span>
+                <span className="text-slate-500 dark:text-slate-200">Category</span>
                 <span className="font-semibold uppercase text-blue-700">{selectedTicket.category}</span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500 dark:text-slate-400">Status</span>
+                <span className="text-slate-500 dark:text-slate-200">Status</span>
                 <span className="font-semibold capitalize text-slate-900">{selectedTicket.status.replace("_", " ")}</span>
               </div>
               <div className="pt-1">
-                <span className="text-slate-500 dark:text-slate-400 block mb-1">Summary</span>
-                <p className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-800 dark:text-slate-200 leading-relaxed">
+                <span className="text-slate-500 dark:text-slate-200 block mb-1">Summary</span>
+                <p className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-800 dark:text-white leading-relaxed">
                   {selectedTicket.summary}
                 </p>
               </div>
@@ -1655,7 +1655,7 @@ export default function SupportFlowDashboard() {
                     Copy
                   </button>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-800 dark:text-white whitespace-pre-wrap leading-relaxed">
                   {modalDraftReply}
                 </p>
               </div>
@@ -1673,7 +1673,7 @@ export default function SupportFlowDashboard() {
               <button
                 type="button"
                 onClick={() => setSelectedTicket(null)}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
               >
                 Close
               </button>
